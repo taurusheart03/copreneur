@@ -1,0 +1,250 @@
+import Entypo from '@expo/vector-icons/Entypo';
+import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { doc, getDoc } from "firebase/firestore";
+import { useContext, useEffect, useState } from 'react';
+import { Alert, ScrollView, StyleSheet, Text, View,ActivityIndicator } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { AuthContext } from '../../config/auth-context.config';
+import { db } from '../../settings/firebase';
+import { colors } from "../../theme/colors";
+import Ionicons from '@expo/vector-icons/Ionicons';
+
+
+
+
+export default function CV () {
+    const {user} = useContext(AuthContext);
+    const [userinfo,setUserinfo] = useState(false)
+     const [isLoading,setIsLoading] = useState(false);
+
+ useEffect(() => {
+    const getUserInfo = async () => {
+     try {
+           setIsLoading(true);
+            const docSnap = await getDoc(doc(db,"users",user.uid))
+            if(docSnap.exists()){
+            setUserinfo(docSnap.data())
+            setIsLoading(false);
+        }
+     } catch (error) {
+        Alert.alert("error fectching user data",error)
+        console.log(">>>>>",error)
+        
+     }
+    }
+    user !== null && getUserInfo()
+
+ },[user])
+
+    
+ 
+        return ( 
+        <SafeAreaProvider>
+            <SafeAreaView>
+                <ScrollView>
+                    {/* header */}
+                    <View style={styles.header}>
+                        <Text className="text-2xl text-center font-bold mt-4">BASIC INFO</Text>
+                        <Text style={styles.title}>{userinfo.firstName} {userinfo.lastName}</Text>
+                        <View style={styles.subHeader}>
+                            <Text style={styles.subTitle}>React Native Developer</Text>
+                            <View style={styles.progress}>
+                                <View style={styles.unitProgress}>
+                                    <View style={styles.progressHeading}>
+                                        <Entypo name="time-slot" size={24} color="black" />
+                                        <Text style={styles.progressTitle}>Years</Text>
+                                    </View>
+                                    <Text style={styles.progressValue}>1</Text>
+                                </View>
+                                <View style={styles.unitProgress}>
+                                    <View style={styles.progressHeading}>
+                                        <Feather name="command" size={24} color="black" />
+                                        <Text style={styles.progressTitle}>Level</Text>
+                                    </View>
+                                    <Text style={styles.progressValue}>intermediate</Text>
+                                </View>
+                                <View style={styles.unitProgress}>
+                                    <View style={styles.progressHeading} >
+                                        <Entypo name="github" size={24} color="black" />
+                                        <Text style={styles.github}>Github</Text>
+                                    </View>
+                                    <Text style={styles.gitusername}>@manuwave</Text>
+                                </View>
+                                 <View style={styles.unitProgress}>
+                                    <View style={styles.progressHeading} >
+                                     <Entypo name="email" size={24} color="black" />
+                                        <Text style={styles.github}>Email</Text>
+                                    </View>
+                                    <Text style={styles.gitusername}>{userinfo.email}</Text>
+                                </View>
+                                <View style={styles.unitProgress}>
+                                    <View style={styles.progressHeading} >
+                                     <Entypo name="phone" size={24} color="black" />
+                                        <Text style={styles.github}>Phone</Text>
+                                    </View>
+                                    <Text style={styles.gitusername}>{userinfo.phoneNumber}</Text>
+                                </View>
+                                <View style={styles.unitProgress}>
+                                    <View style={styles.progressHeading} >
+                                        <MaterialCommunityIcons name="book-education-outline" size={24} color="black" />
+                                        <Text style={styles.github}>Qualification</Text>
+                                    </View>
+                                    <Text style={styles.gitusername}>Computer Science</Text>
+                                </View>
+                                
+                                
+                                
+                            </View>
+                           
+                        </View>
+                    </View>
+
+                    {/* skills */}
+                    <View style={styles.header}>
+                        <View>
+                            <Text className= "text-4xl text-center font-bold mt-4">SKILLS</Text>
+                        </View>
+                        <View style={styles.skillsView}>
+                            <View style={styles.unitProgress}>
+                                <View style={styles.progressHeading}>
+                                 <Ionicons name="logo-javascript" size={24} color="black" />
+                                <Text style={styles.progressTitle}>Java scripts</Text>
+                            </View> 
+                            </View>
+                             <View style={styles.unitProgress}>
+                            <View style={styles.progressHeading}>
+                                <MaterialCommunityIcons name="react" size={24} color="black" />
+                                <Text style={styles.progressTitle}>React Native</Text>
+                            </View> 
+                            </View>
+                             <View style={styles.unitProgress}>
+                            <View style={styles.progressHeading}>
+                                <MaterialCommunityIcons name="language-python" size={24} color="black" />
+                                <Text style={styles.progressTitle}>Python</Text>
+                            </View> 
+                        </View>
+                        </View>
+                       
+                        
+                    </View>
+                    {/* projects */}
+
+                    {/* contributions */}
+                </ScrollView>
+            </SafeAreaView>
+        </SafeAreaProvider>
+    )
+    
+
+  
+    
+}
+
+const styles = StyleSheet.create({
+    p: {
+        fontSize: 16, //unit is point
+        fontWeight: "bold"
+    },
+    header:{
+       backgroundColor:colors.gray300,
+       marginTop:100,
+      
+    },
+    title:{
+        fontSize: 32,
+        fontWeight: "bold",
+        textAlign: "center",
+        marginVertical: 10
+    },
+    subHeader:{
+        alignItems: "center",
+       
+        
+    },
+    subTitle:{
+        fontSize: 21,
+        fontWeight: "600"
+    },
+    progress:{
+        display:"flex",
+        flexDirection:"column",
+        justifyContent:"space-evenly",
+        width:"90%",
+        marginVertical:16, 
+    },
+    skillsView:{
+        display:"flex",
+        flexDirection:"column",
+        justifyContent:"space-evenly",
+        width:"90%",
+        marginVertical:20, 
+        marginHorizontal:27
+
+    },
+        progressHeading:{
+        display:"flex",
+        flexDirection:"row",
+        alignItems:"center",
+        justifyContent:"center",
+        gap:10,
+    },
+
+    unitProgress:{
+        display:"flex",
+        justifyContent:"space-evenly",
+        flexDirection:"row",
+        alignItems:"center",
+        justifyContent:"space-between",
+        backgroundColor:colors.gray200,
+        borderRadius:10,
+        marginVertical:8,
+        padding:10,
+        gap:8
+        
+    },
+    progressTitle:{
+        fontSize:16,
+        fontWeight:"600",
+        
+    },
+    progressValue:{
+        fontSize:16,
+        fontWeight:"600",
+      
+        
+    },
+
+    github:{
+        fontSize:16,
+        fontWeight:"600",
+       
+    },
+    gitusername:{
+        fontSize:16,
+        fontWeight:"600",
+        
+    }
+
+
+})
+
+// useEffect(() => {
+//         setIsLoading(true);
+
+//         const getUserInfo = async () => {
+//             try {
+//                 const docSnap = await getDoc(doc(db,"users",user.uid))
+//                 if(docSnap.exists()){
+//                     setUserinfo(docSnap.data());
+//                     setIsLoading(false);
+//                 }
+//             } catch (error) {
+//                 Alert.alert("Error fetching user data",error);
+//                 console.log(">>>>>",error)
+                
+//             }
+//         }
+//         user !== undefined && getUserInfo();
+
+//     },[user])
